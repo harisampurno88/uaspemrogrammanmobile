@@ -68,4 +68,7 @@ dependencies {
 
 // Glide (Memuat Gambar dari URL Imgur)
     implementation("com.github.bumptech.glide:glide:4.16.0")
+
+// OpenStreetMap (Peta Gratis Tanpa API Key)
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 }

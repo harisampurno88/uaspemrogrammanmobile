@@ -1,12 +1,20 @@
 package com.example.uaspemrogrammanmobile
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.CustomTarget
+import com.bumptech.glide.request.transition.Transition
 import com.example.uaspemrogrammanmobile.databinding.ActivityMainBinding
 import com.example.uaspemrogrammanmobile.ui.home.HomeFragment
 import com.example.uaspemrogrammanmobile.ui.map.MapFragment
 import com.example.uaspemrogrammanmobile.ui.profile.ProfileFragment
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -17,7 +25,9 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Tampilkan HomeFragment secara default saat pertama kali dibuka
+        binding.bottomNavigation.itemIconTintList = null
+        updateProfileNavIcon()
+
         if (savedInstanceState == null) {
             replaceFragment(HomeFragment())
         }
@@ -29,6 +39,28 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_profile -> replaceFragment(ProfileFragment())
             }
             true
+        }
+    }
+
+    fun updateProfileNavIcon() {
+        val user = FirebaseAuth.getInstance().currentUser ?: return
+        val prefs = getSharedPreferences("geoflora_profile", Context.MODE_PRIVATE)
+        val photoUrl = prefs.getString("photo_${user.uid}", null) ?: user.photoUrl?.toString()
+
+        if (!photoUrl.isNullOrEmpty()) {
+            val secureUrl = photoUrl.replace("http://", "https://")
+            Glide.with(this)
+                .asBitmap()
+                .load(secureUrl)
+                .circleCrop()
+                .into(object : CustomTarget<Bitmap>(96, 96) {
+                    override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
+                        binding.bottomNavigation.menu.findItem(R.id.nav_profile)?.icon =
+                            BitmapDrawable(resources, resource)
+                    }
+
+                    override fun onLoadCleared(placeholder: Drawable?) {}
+                })
         }
     }
 

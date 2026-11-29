@@ -44,4 +44,10 @@
     <string name="status_gps_ready">Lokasi GPS terkunci: %1$.5f, %2$.5f</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="title_detail_plant">Detail Spesies Pohon</string>
+    <string name="btn_edit">Edit Data</string>
+    <string name="btn_delete">Hapus Data</string>
+    <string name="confirm_delete_title">Hapus Data Pohon?</string>
+    <string name="confirm_delete_msg">Data yang dihapus tidak dapat dikembalikan. Lanjutkan?</string>
 </resources>
