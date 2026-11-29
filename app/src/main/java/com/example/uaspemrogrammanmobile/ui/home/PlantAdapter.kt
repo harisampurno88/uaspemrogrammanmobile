@@ -32,9 +32,9 @@ class PlantAdapter(
             )
 
             if (plant.imageUrl.isNotEmpty()) {
-                val secureUrl = plant.imageUrl.replace("http://", "https://")
+                val proxyUrl = com.example.uaspemrogrammanmobile.utils.ImageUrlHelper.toProxyUrl(plant.imageUrl)
                 Glide.with(binding.root.context)
-                    .load(secureUrl)
+                    .load(proxyUrl)
                     .placeholder(android.R.drawable.ic_menu_gallery)
                     .error(android.R.drawable.ic_menu_report_image)
                     .into(binding.ivItemPlant)

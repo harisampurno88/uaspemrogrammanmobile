@@ -68,14 +68,12 @@ class DetailPlantActivity : AppCompatActivity() {
         binding.tvDetailUploader.text = "Didata oleh ${plant.uploaderName} pada $dateStr"
         binding.tvDetailDescription.text = plant.deskripsi
 
-        if (plant.imageUrl.isNotEmpty()) {
-            val secureUrl = plant.imageUrl.replace("http://", "https://")
-            Glide.with(this)
-                .load(secureUrl)
-                .placeholder(android.R.drawable.ic_menu_gallery)
-                .error(android.R.drawable.ic_menu_report_image)
-                .into(binding.ivDetailPlant)
-        }
+        val proxyUrl = com.example.uaspemrogrammanmobile.utils.ImageUrlHelper.toProxyUrl(plant.imageUrl)
+        Glide.with(this)
+            .load(proxyUrl)
+            .placeholder(android.R.drawable.ic_menu_gallery)
+            .error(android.R.drawable.ic_menu_report_image)
+            .into(binding.ivDetailPlant) // sesuaikan dengan ID ImageView detail Anda
     }
 
     private fun checkOwnership() {

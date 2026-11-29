@@ -27,6 +27,7 @@ import com.example.uaspemrogrammanmobile.R
 import com.example.uaspemrogrammanmobile.data.repository.AuthRepository
 import com.example.uaspemrogrammanmobile.databinding.FragmentProfileBinding
 import com.example.uaspemrogrammanmobile.ui.home.PlantViewModel
+import com.example.uaspemrogrammanmobile.utils.ImageUrlHelper
 import com.example.uaspemrogrammanmobile.utils.Resource
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.UserProfileChangeRequest
@@ -94,10 +95,10 @@ class ProfileFragment : Fragment() {
 
         val finalPhotoUrl = getSavedProfilePhotoUrl()
         if (!finalPhotoUrl.isNullOrEmpty()) {
-            val secureUrl = finalPhotoUrl.replace("http://", "https://")
+            val proxyUrl = ImageUrlHelper.toProxyUrl(finalPhotoUrl)
             binding.ivProfileAvatar.setPadding(0, 0, 0, 0)
             Glide.with(this)
-                .load(secureUrl)
+                .load(proxyUrl)
                 .circleCrop()
                 .placeholder(R.drawable.user)
                 .error(R.drawable.user)
@@ -211,8 +212,9 @@ class ProfileFragment : Fragment() {
         }
 
         if (!photoUrl.isNullOrEmpty()) {
+            val proxyUrl = ImageUrlHelper.toProxyUrl(photoUrl)
             Glide.with(this)
-                .load(photoUrl.replace("http://", "https://"))
+                .load(proxyUrl)
                 .placeholder(R.drawable.user)
                 .error(R.drawable.user)
                 .into(imageView)
@@ -255,7 +257,6 @@ class ProfileFragment : Fragment() {
                 scaled.compress(Bitmap.CompressFormat.JPEG, 80, baos)
                 val base64Image = Base64.encodeToString(baos.toByteArray(), Base64.DEFAULT)
 
-                // Ganti dengan API Key ImgBB milik Anda
                 val imgbbApiKey = "e057d3b9be5faf259cab48f38a6b56cb"
                 val url = URL("https://api.imgbb.com/1/upload")
                 val postData = "key=$imgbbApiKey&image=" + URLEncoder.encode(base64Image, "UTF-8")
@@ -285,13 +286,13 @@ class ProfileFragment : Fragment() {
                     ?.addOnSuccessListener {
                         activity?.runOnUiThread {
                             if (_binding != null) {
+                                val proxyUrl = ImageUrlHelper.toProxyUrl(imageUrl)
                                 binding.ivProfileAvatar.setPadding(0, 0, 0, 0)
                                 Glide.with(this@ProfileFragment)
-                                    .load(imageUrl.replace("http://", "https://"))
+                                    .load(proxyUrl)
                                     .circleCrop()
                                     .into(binding.ivProfileAvatar)
                             }
-                            // Perbarui ikon profil di bilah navigasi bawah
                             (activity as? MainActivity)?.updateProfileNavIcon()
                             Toast.makeText(appContext, "Foto profil berhasil diperbarui!", Toast.LENGTH_SHORT).show()
                         }

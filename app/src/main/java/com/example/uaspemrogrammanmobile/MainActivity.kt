@@ -14,6 +14,7 @@ import com.example.uaspemrogrammanmobile.databinding.ActivityMainBinding
 import com.example.uaspemrogrammanmobile.ui.home.HomeFragment
 import com.example.uaspemrogrammanmobile.ui.map.MapFragment
 import com.example.uaspemrogrammanmobile.ui.profile.ProfileFragment
+import com.example.uaspemrogrammanmobile.utils.ImageUrlHelper
 import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
@@ -48,10 +49,10 @@ class MainActivity : AppCompatActivity() {
         val photoUrl = prefs.getString("photo_${user.uid}", null) ?: user.photoUrl?.toString()
 
         if (!photoUrl.isNullOrEmpty()) {
-            val secureUrl = photoUrl.replace("http://", "https://")
+            val proxyUrl = ImageUrlHelper.toProxyUrl(photoUrl)
             Glide.with(this)
                 .asBitmap()
-                .load(secureUrl)
+                .load(proxyUrl)
                 .circleCrop()
                 .into(object : CustomTarget<Bitmap>(96, 96) {
                     override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
